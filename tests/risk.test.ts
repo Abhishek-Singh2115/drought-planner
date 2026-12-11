@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import demoVillage from "../data/demo-village.json";
 import rulesData from "../data/rules.json";
 import { calculateWaterBudget } from "../lib/budget";
+import { translate } from "../lib/i18n";
 import { assessDroughtRisk, calculateRiskScore } from "../lib/risk";
 import type { RulesConfig, VillageProfile } from "../lib/types";
 
@@ -104,5 +105,25 @@ describe("drought risk assessment", () => {
       supplyDeficit * 100 + rainfallDeficit * 50 + sourceFailure * 50
     );
     expect(calculateRiskScore(0, 50, 0.5, rules)).toBe(expected);
+  });
+
+  it("respects exact risk threshold boundaries and i18n fallback", () => {
+    // At exact 20% rainfall deficit with healthy supply & sources -> medium
+    const exactMedRain: VillageProfile = {
+      ...baseVillage,
+      recentRainfallMm: 400,
+      normalRainfallMm: 500,
+      sources: baseVillage.sources.map((s) => ({
+        ...s,
+        isFunctional: true,
+        currentStorageLiters: s.capacityLiters,
+      })),
+    };
+    const b = calculateWaterBudget(exactMedRain, rules);
+    expect(assessDroughtRisk(exactMedRain, b, rules).level).toBe("medium");
+
+    // Unknown translation key falls back to the key itself
+    expect(translate("nonexistent.key", "hi")).toBe("nonexistent.key");
+    expect(translate("risk.level.low", "hi")).not.toBe("risk.level.low");
   });
 });

@@ -115,4 +115,27 @@ describe("budget calculations", () => {
     expect(result.valid).toBe(false);
     expect(result.errors).toContain("validation.crop_unknown");
   });
+
+  it("handles zero demand with positive supply and zero supply", () => {
+    const zeroDemandWithSupply: VillageProfile = {
+      ...baseVillage,
+      population: 0,
+      households: 0,
+      livestock: { cattle: 0, buffalo: 0, goatSheep: 0 },
+      crops: [],
+    };
+    const b1 = calculateWaterBudget(zeroDemandWithSupply, rules);
+    expect(b1.totalDemandLiters).toBe(0);
+    expect(b1.supplyToDemandRatio).toBe(1);
+    expect(b1.daysOfSupply).toBe(0);
+    expect(b1.perCapitaDailyLiters).toBe(0);
+
+    const zeroAll: VillageProfile = {
+      ...zeroDemandWithSupply,
+      sources: [],
+    };
+    const b2 = calculateWaterBudget(zeroAll, rules);
+    expect(b2.totalSupplyLiters).toBe(0);
+    expect(b2.supplyToDemandRatio).toBe(0);
+  });
 });

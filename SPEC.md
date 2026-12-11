@@ -129,6 +129,7 @@ Let $H = \text{planningHorizonDays}$ (default 120 days for a dry season).
 
 2. **Domestic Demand (Liters)**:
    $$\text{domesticDemandLiters} = \text{population} \times \text{domesticLitersPerPersonPerDay} \times H$$
+   *(Default `55` LPCD in `data/rules.json` follows the Jal Jeevan Mission rural drinking water norm.)*
 
 3. **Livestock Demand (Liters)**:
    $$\text{livestockDemandLiters} = (\text{cattle} \times r_{\text{cattle}} + \text{buffalo} \times r_{\text{buffalo}} + \text{goatSheep} \times r_{\text{goatSheep}}) \times H$$
@@ -150,6 +151,8 @@ Let $H = \text{planningHorizonDays}$ (default 120 days for a dry season).
 ## 6. Risk Rules (`lib/risk.ts`)
 
 All thresholds and weights come from `data/rules.json`.
+
+> **Note on Thresholds:** The rainfall deficit thresholds (`20%` for Medium and `40%` for High) are early-warning planning levels set below the India Meteorological Department (IMD) meteorological drought definitions (drought above `25%` deficit, severe drought above `50%`).
 
 ### Computed Indicators
 - `supplyDemandRatio`: from `BudgetBreakdown`
