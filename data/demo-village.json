@@ -1,0 +1,74 @@
+{
+  "id": "demo-kothari",
+  "name": "Kothari",
+  "district": "Bhilwara",
+  "state": "Rajasthan",
+  "population": 1850,
+  "households": 370,
+  "planningHorizonDays": 120,
+  "recentRainfallMm": 310,
+  "normalRainfallMm": 480,
+  "livestock": {
+    "cattle": 220,
+    "buffalo": 140,
+    "goatSheep": 480
+  },
+  "sources": [
+    {
+      "id": "src-pond-1",
+      "name": "Gram Talab (Village Pond)",
+      "type": "pond",
+      "capacityLiters": 45000000,
+      "currentStorageLiters": 18000000,
+      "dailyRechargeLiters": 25000,
+      "isFunctional": true
+    },
+    {
+      "id": "src-checkdam-1",
+      "name": "Nala Check Dam",
+      "type": "check_dam",
+      "capacityLiters": 30000000,
+      "currentStorageLiters": 11500000,
+      "dailyRechargeLiters": 18000,
+      "isFunctional": true
+    },
+    {
+      "id": "src-borewell-1",
+      "name": "Panchayat Borewell #1",
+      "type": "borewell",
+      "capacityLiters": 500000,
+      "currentStorageLiters": 350000,
+      "dailyRechargeLiters": 45000,
+      "isFunctional": true
+    },
+    {
+      "id": "src-openwell-1",
+      "name": "East Ward Open Well",
+      "type": "open_well",
+      "capacityLiters": 1200000,
+      "currentStorageLiters": 200000,
+      "dailyRechargeLiters": 8000,
+      "isFunctional": false
+    }
+  ],
+  "crops": [
+    {
+      "id": "crop-plot-1",
+      "cropId": "pearl_millet",
+      "areaHectares": 12,
+      "irrigationMethod": "rainfed"
+    },
+    {
+      "id": "crop-plot-2",
+      "cropId": "chickpea",
+      "areaHectares": 8,
+      "irrigationMethod": "drip"
+    },
+    {
+      "id": "crop-plot-3",
+      "cropId": "wheat",
+      "areaHectares": 6,
+      "irrigationMethod": "sprinkler"
+    }
+  ]
+}

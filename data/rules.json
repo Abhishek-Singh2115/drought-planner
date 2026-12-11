@@ -1,0 +1,174 @@
+{
+  "demandNorms": {
+    "domesticLitersPerPersonPerDay": 55,
+    "livestockLitersPerDay": {
+      "cattle": 45,
+      "buffalo": 55,
+      "goatSheep": 8
+    },
+    "litersPerHectareMm": 10000
+  },
+  "irrigationMultipliers": {
+    "flood": 1.0,
+    "sprinkler": 0.7,
+    "drip": 0.55,
+    "rainfed": 0
+  },
+  "risk": {
+    "high": {
+      "maxSupplyRatio": 0.75,
+      "minRainfallDeficitPercent": 40,
+      "minFunctionalSourceRatio": 0.5
+    },
+    "medium": {
+      "maxSupplyRatio": 1.05,
+      "minRainfallDeficitPercent": 20,
+      "minFunctionalSourceRatio": 0.8
+    },
+    "weights": {
+      "supplyDeficit": 0.5,
+      "rainfallDeficit": 0.3,
+      "sourceFailure": 0.2
+    }
+  },
+  "actions": [
+    {
+      "id": "act-prioritize-drinking",
+      "titleKey": "action.prioritize_drinking.title",
+      "descriptionKey": "action.prioritize_drinking.desc",
+      "priority": "immediate",
+      "category": "governance",
+      "applicableRiskLevels": ["high"]
+    },
+    {
+      "id": "act-emergency-tankers",
+      "titleKey": "action.emergency_tankers.title",
+      "descriptionKey": "action.emergency_tankers.desc",
+      "priority": "immediate",
+      "category": "supply",
+      "applicableRiskLevels": ["high"]
+    },
+    {
+      "id": "act-repair-sources",
+      "titleKey": "action.repair_sources.title",
+      "descriptionKey": "action.repair_sources.desc",
+      "priority": "immediate",
+      "category": "supply",
+      "applicableRiskLevels": ["high", "medium"]
+    },
+    {
+      "id": "act-micro-irrigation",
+      "titleKey": "action.micro_irrigation.title",
+      "descriptionKey": "action.micro_irrigation.desc",
+      "priority": "short_term",
+      "category": "agriculture",
+      "applicableRiskLevels": ["high", "medium"]
+    },
+    {
+      "id": "act-shift-drought-crops",
+      "titleKey": "action.shift_drought_crops.title",
+      "descriptionKey": "action.shift_drought_crops.desc",
+      "priority": "short_term",
+      "category": "agriculture",
+      "applicableRiskLevels": ["high", "medium"]
+    },
+    {
+      "id": "act-mulching-moisture",
+      "titleKey": "action.mulching_moisture.title",
+      "descriptionKey": "action.mulching_moisture.desc",
+      "priority": "short_term",
+      "category": "conservation",
+      "applicableRiskLevels": ["high", "medium", "low"]
+    },
+    {
+      "id": "act-desilt-check-dams",
+      "titleKey": "action.desilt_check_dams.title",
+      "descriptionKey": "action.desilt_check_dams.desc",
+      "priority": "seasonal",
+      "category": "supply",
+      "applicableRiskLevels": ["high", "medium", "low"]
+    },
+    {
+      "id": "act-weekly-water-audit",
+      "titleKey": "action.weekly_water_audit.title",
+      "descriptionKey": "action.weekly_water_audit.desc",
+      "priority": "seasonal",
+      "category": "governance",
+      "applicableRiskLevels": ["medium", "low"]
+    }
+  ],
+  "crops": [
+    {
+      "cropId": "pearl_millet",
+      "nameKey": "crop.pearl_millet.name",
+      "waterNeedCategory": "low",
+      "waterMmPerSeason": 300,
+      "seasonLengthDays": 90,
+      "suitableRiskLevels": ["high", "medium", "low"],
+      "reasonKey": "crop.pearl_millet.reason"
+    },
+    {
+      "cropId": "chickpea",
+      "nameKey": "crop.chickpea.name",
+      "waterNeedCategory": "low",
+      "waterMmPerSeason": 250,
+      "seasonLengthDays": 110,
+      "suitableRiskLevels": ["high", "medium", "low"],
+      "reasonKey": "crop.chickpea.reason"
+    },
+    {
+      "cropId": "sorghum",
+      "nameKey": "crop.sorghum.name",
+      "waterNeedCategory": "low",
+      "waterMmPerSeason": 350,
+      "seasonLengthDays": 105,
+      "suitableRiskLevels": ["high", "medium", "low"],
+      "reasonKey": "crop.sorghum.reason"
+    },
+    {
+      "cropId": "mustard",
+      "nameKey": "crop.mustard.name",
+      "waterNeedCategory": "medium",
+      "waterMmPerSeason": 380,
+      "seasonLengthDays": 120,
+      "suitableRiskLevels": ["medium", "low"],
+      "reasonKey": "crop.mustard.reason"
+    },
+    {
+      "cropId": "groundnut",
+      "nameKey": "crop.groundnut.name",
+      "waterNeedCategory": "medium",
+      "waterMmPerSeason": 450,
+      "seasonLengthDays": 120,
+      "suitableRiskLevels": ["medium", "low"],
+      "reasonKey": "crop.groundnut.reason"
+    },
+    {
+      "cropId": "wheat",
+      "nameKey": "crop.wheat.name",
+      "waterNeedCategory": "medium",
+      "waterMmPerSeason": 500,
+      "seasonLengthDays": 135,
+      "suitableRiskLevels": ["low"],
+      "reasonKey": "crop.wheat.reason"
+    },
+    {
+      "cropId": "cotton",
+      "nameKey": "crop.cotton.name",
+      "waterNeedCategory": "high",
+      "waterMmPerSeason": 750,
+      "seasonLengthDays": 160,
+      "suitableRiskLevels": ["low"],
+      "reasonKey": "crop.cotton.reason"
+    },
+    {
+      "cropId": "rice",
+      "nameKey": "crop.rice.name",
+      "waterNeedCategory": "high",
+      "waterMmPerSeason": 1200,
+      "seasonLengthDays": 130,
+      "suitableRiskLevels": ["low"],
+      "reasonKey": "crop.rice.reason"
+    }
+  ]
+}
