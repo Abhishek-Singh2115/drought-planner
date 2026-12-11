@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import { Droplets, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
@@ -29,29 +29,29 @@ export function Navbar() {
   };
 
   return (
-    <header className="border-b border-rule bg-paper print:hidden">
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3.5">
+    <header className="sticky top-0 z-40 border-b border-rule bg-surface print:hidden">
+      <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-3">
         <Link
-          href={session ? "/dashboard" : "/login"}
-          className="flex min-w-0 items-center gap-2 rounded-[4px] focus:outline-none focus-visible:ring-2 focus-visible:ring-clay"
+          href={session ? "/dashboard" : "/"}
+          className="flex min-h-[44px] min-w-0 items-center gap-2 rounded-[6px] focus:outline-none focus-visible:ring-2 focus-visible:ring-clay"
         >
-          <svg
-            viewBox="0 0 20 24"
-            className="h-5 w-4 shrink-0 text-well"
-            fill="currentColor"
+          <Droplets
+            className="h-5 w-5 shrink-0 text-well"
+            strokeWidth={1.75}
             aria-hidden="true"
-          >
-            <path d="M10 1C10 1 2 10.2 2 15.5C2 19.6 5.6 23 10 23C14.4 23 18 19.6 18 15.5C18 10.2 10 1 10 1Z" />
-          </svg>
-          <span className="font-serif text-base font-semibold tracking-tight text-ink min-[380px]:hidden">
+          />
+          <span className="font-serif text-base font-bold tracking-tight text-ink min-[380px]:hidden">
             {t("app.short_title")}
           </span>
-          <span className="hidden truncate font-serif text-base font-semibold tracking-tight text-ink min-[380px]:inline sm:text-lg">
+          <span className="hidden truncate font-serif text-base font-bold tracking-tight text-ink min-[380px]:inline sm:text-lg">
             {t("app.title")}
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-5 lg:flex" aria-label={t("aria.main_nav")}>
+        <nav
+          className="hidden items-center gap-5 lg:flex"
+          aria-label={t("aria.main_nav")}
+        >
           {session
             ? NAV_LINKS.map(({ href, key }) => {
                 const active = pathname === href;
@@ -59,7 +59,7 @@ export function Navbar() {
                   <Link
                     key={href}
                     href={href}
-                    className={`whitespace-nowrap text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-clay ${
+                    className={`inline-flex min-h-[44px] items-center whitespace-nowrap text-sm transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-clay ${
                       active
                         ? "font-semibold text-ink underline decoration-clay decoration-2 underline-offset-8"
                         : "text-ink-muted hover:text-ink"
@@ -72,11 +72,11 @@ export function Navbar() {
             : null}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-4">
+        <div className="flex shrink-0 items-center gap-3">
           <LanguageToggle />
 
           {session ? (
-            <div className="hidden items-baseline gap-2 border-l border-rule pl-4 sm:flex">
+            <div className="hidden items-baseline gap-2 border-l border-rule pl-3 sm:flex">
               <span className="max-w-[120px] truncate text-xs font-semibold text-ink">
                 {session.username}
               </span>
@@ -90,7 +90,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={handleLogout}
-              className="hidden text-xs font-semibold uppercase tracking-[0.06em] text-clay underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-clay lg:inline-block"
+              className="hidden min-h-[44px] items-center rounded-[6px] px-2 text-xs font-semibold uppercase tracking-[0.06em] text-clay underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-clay lg:inline-flex"
             >
               {t("nav.logout")}
             </button>
@@ -99,27 +99,41 @@ export function Navbar() {
           {session ? (
             <button
               type="button"
-              onClick={() => setMenuOpen((prev) => !prev)}
+              onClick={() => setMenuOpen(true)}
               aria-expanded={menuOpen}
               aria-label={t("nav.menu")}
-              className="inline-flex items-center justify-center rounded-[4px] border border-rule bg-paper p-1.5 text-ink hover:bg-paper-alt focus:outline-none focus-visible:ring-2 focus-visible:ring-clay lg:hidden"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[6px] border border-rule bg-surface text-ink transition-colors duration-150 hover:bg-paper-alt focus:outline-none focus-visible:ring-2 focus-visible:ring-clay lg:hidden"
             >
-              {menuOpen ? (
-                <X className="h-5 w-5" aria-hidden="true" />
-              ) : (
-                <Menu className="h-5 w-5" aria-hidden="true" />
-              )}
+              <Menu className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
             </button>
           ) : null}
         </div>
       </div>
 
-      {session && menuOpen ? (
-        <nav
-          className="border-t border-rule bg-paper-alt/50 px-4 py-3 lg:hidden"
-          aria-label={t("aria.mobile_nav")}
+      {session ? (
+        <div
+          className={`fixed inset-0 z-50 flex flex-col bg-surface transition-transform duration-200 lg:hidden ${
+            menuOpen ? "translate-x-0" : "pointer-events-none translate-x-full"
+          }`}
+          aria-hidden={!menuOpen}
         >
-          <div className="flex flex-col divide-y divide-rule">
+          <div className="flex items-center justify-between border-b border-rule px-4 py-3">
+            <span className="font-serif text-lg font-bold text-ink">
+              {t("app.title")}
+            </span>
+            <button
+              type="button"
+              onClick={() => setMenuOpen(false)}
+              aria-label={t("nav.close")}
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[6px] border border-rule text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-clay"
+            >
+              <X className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+            </button>
+          </div>
+          <nav
+            className="flex flex-1 flex-col divide-y divide-rule overflow-y-auto px-4 py-4"
+            aria-label={t("aria.mobile_nav")}
+          >
             {NAV_LINKS.map(({ href, key }) => {
               const active = pathname === href;
               return (
@@ -127,10 +141,10 @@ export function Navbar() {
                   key={href}
                   href={href}
                   onClick={() => setMenuOpen(false)}
-                  className={`py-2.5 text-sm ${
+                  className={`flex min-h-[48px] items-center text-base ${
                     active
                       ? "font-semibold text-clay underline decoration-clay underline-offset-4"
-                      : "text-ink-muted hover:text-ink"
+                      : "text-ink"
                   }`}
                 >
                   {t(key)}
@@ -140,12 +154,12 @@ export function Navbar() {
             <button
               type="button"
               onClick={handleLogout}
-              className="py-2.5 text-left text-xs font-semibold uppercase tracking-[0.06em] text-clay"
+              className="flex min-h-[48px] items-center text-left text-base font-semibold text-clay"
             >
               {t("nav.logout")}
             </button>
-          </div>
-        </nav>
+          </nav>
+        </div>
       ) : null}
     </header>
   );

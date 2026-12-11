@@ -41,23 +41,42 @@ export default function ReportPage() {
   }
 
   const mlUnit = t("unit.million_liters");
+  const maxVolume = Math.max(
+    budget.totalSupplyLiters,
+    budget.totalDemandLiters,
+    1
+  );
+  const supplyPct = Math.round((budget.totalSupplyLiters / maxVolume) * 100);
+  const demandPct = Math.round((budget.totalDemandLiters / maxVolume) * 100);
 
   return (
-    <main className="mx-auto max-w-5xl space-y-8 px-4 py-8">
+    <main className="mx-auto max-w-[1200px] space-y-8 px-4 py-8">
       <PageHeader
         title={t("report.title")}
-        subtitle={`${village.name} · ${village.district}, ${village.state} · ${t("dashboard.horizon")}: ${village.planningHorizonDays} ${t("unit.days")}`}
+        subtitle={t("report.subtitle")}
+        breadcrumbHomeLabel={t("nav.home")}
+        breadcrumbHomeHref="/"
+        bandTone="well"
+        hideInPrint
         action={
           <Button
-            variant="primary"
+            variant="secondary"
             onClick={() => window.print()}
             className="print:hidden"
           >
-            <Printer className="h-4 w-4" aria-hidden="true" />
+            <Printer className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
             <span>{t("report.print")}</span>
           </Button>
         }
       />
+
+      <div className="hidden border-b-2 border-black pb-3 print:block">
+        <h1 className="text-2xl font-bold text-black">{t("report.title")}</h1>
+        <p className="text-sm text-black">
+          {village.name} · {village.district}, {village.state} ·{" "}
+          {t("dashboard.horizon")}: {village.planningHorizonDays} {t("unit.days")}
+        </p>
+      </div>
 
       <section className="space-y-4">
         <h2 className="text-[28px] font-semibold leading-[34px] text-ink">
@@ -84,6 +103,42 @@ export default function ReportPage() {
             value={Math.round(budget.daysOfSupply)}
             unit={t("unit.days")}
           />
+        </div>
+
+        <div className="space-y-2 border border-rule bg-paper-alt/40 p-4 print:border-black print:bg-white">
+          <p className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-muted print:text-black">
+            {t("report.supply_vs_demand")}
+          </p>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div>
+              <div className="mb-1 flex justify-between text-xs font-medium text-ink print:text-black">
+                <span>{t("budget.supply")}</span>
+                <span className="tabular-nums">
+                  {formatMl(budget.totalSupplyLiters)} {mlUnit}
+                </span>
+              </div>
+              <div className="h-2.5 w-full border border-rule bg-paper print:border-black print:bg-white">
+                <div
+                  className="h-full bg-well print:bg-black"
+                  style={{ width: `${supplyPct}%` }}
+                />
+              </div>
+            </div>
+            <div>
+              <div className="mb-1 flex justify-between text-xs font-medium text-ink print:text-black">
+                <span>{t("budget.demand")}</span>
+                <span className="tabular-nums">
+                  {formatMl(budget.totalDemandLiters)} {mlUnit}
+                </span>
+              </div>
+              <div className="h-2.5 w-full border border-rule bg-paper print:border-black print:bg-white">
+                <div
+                  className="h-full bg-clay print:bg-neutral-500"
+                  style={{ width: `${demandPct}%` }}
+                />
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -181,6 +236,23 @@ export default function ReportPage() {
               daysLabel={t("unit.days")}
             />
           ))}
+        </div>
+      </section>
+
+      <section className="space-y-4 border-t border-rule pt-6 print:border-black">
+        <h2 className="text-lg font-semibold text-ink print:text-black">
+          {t("report.signoff_title")}
+        </h2>
+        <div className="grid grid-cols-1 gap-8 pt-6 sm:grid-cols-3">
+          <div className="border-t border-ink/60 pt-2 text-xs font-semibold uppercase tracking-[0.08em] text-ink-muted print:border-black print:text-black">
+            {t("report.signoff_name")}
+          </div>
+          <div className="border-t border-ink/60 pt-2 text-xs font-semibold uppercase tracking-[0.08em] text-ink-muted print:border-black print:text-black">
+            {t("report.signoff_signature")}
+          </div>
+          <div className="border-t border-ink/60 pt-2 text-xs font-semibold uppercase tracking-[0.08em] text-ink-muted print:border-black print:text-black">
+            {t("report.signoff_date")}
+          </div>
         </div>
       </section>
 

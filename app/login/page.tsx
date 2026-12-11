@@ -1,6 +1,6 @@
 "use client";
 
-import { Check } from "lucide-react";
+import { Check, Droplets } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { useApp } from "../../components/AppProvider";
@@ -44,56 +44,50 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="mx-auto flex min-h-[calc(100vh-8rem)] max-w-5xl items-center px-4 py-10">
-      <div className="grid w-full grid-cols-1 overflow-hidden rounded-[6px] border border-rule bg-paper lg:grid-cols-2">
+    <main className="mx-auto max-w-[1200px] px-4 py-8 sm:py-12">
+      <div className="grid w-full grid-cols-1 overflow-hidden rounded-[8px] border border-rule bg-surface lg:grid-cols-12">
         <section
           aria-hidden="true"
-          className="contour-bg hidden flex-col justify-between border-r border-rule bg-paper-alt/60 p-10 lg:flex"
+          className="flex h-28 flex-col justify-between bg-well p-6 text-white lg:col-span-5 lg:h-auto lg:p-10"
         >
-          <div>
-            <div className="inline-flex items-center gap-2 border-b border-rule pb-2 text-xs font-semibold uppercase tracking-[0.08em] text-well">
-              <svg
-                viewBox="0 0 20 24"
-                className="h-4 w-3.5 text-well"
-                fill="currentColor"
-              >
-                <path d="M10 1C10 1 2 10.2 2 15.5C2 19.6 5.6 23 10 23C14.4 23 18 19.6 18 15.5C18 10.2 10 1 10 1Z" />
-              </svg>
-              <span>{t("app.title")}</span>
-            </div>
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-white/90">
+            <Droplets className="h-4 w-4" strokeWidth={1.75} />
+            <span>{t("app.title")}</span>
+          </div>
 
-            <h2 className="mt-6 text-3xl font-semibold leading-[1.2] tracking-[-0.02em] text-ink">
+          <div className="hidden space-y-6 lg:block">
+            <h2 className="text-3xl font-bold leading-tight text-white">
               {t("login.hero_tagline")}
             </h2>
-            <p className="mt-2 text-sm text-ink-muted">{t("app.subtitle")}</p>
-
-            <ul className="mt-8 space-y-4 border-t border-rule pt-6 text-sm text-ink">
-              <li className="flex items-start gap-3">
-                <Check className="mt-1 h-4 w-4 shrink-0 text-well" />
+            <ul className="space-y-3 border-t border-white/20 pt-5 text-sm text-white/90">
+              <li className="flex items-start gap-2.5">
+                <Check className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.75} />
                 <span>{t("login.hero_bullet_1")}</span>
               </li>
-              <li className="flex items-start gap-3">
-                <Check className="mt-1 h-4 w-4 shrink-0 text-well" />
+              <li className="flex items-start gap-2.5">
+                <Check className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.75} />
                 <span>{t("login.hero_bullet_2")}</span>
               </li>
-              <li className="flex items-start gap-3">
-                <Check className="mt-1 h-4 w-4 shrink-0 text-well" />
+              <li className="flex items-start gap-2.5">
+                <Check className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.75} />
                 <span>{t("login.hero_bullet_3")}</span>
               </li>
             </ul>
           </div>
 
-          <p className="border-t border-rule pt-4 text-xs uppercase tracking-[0.08em] text-ink-muted">
+          <p className="hidden border-t border-white/20 pt-4 text-xs text-white/80 lg:block">
             {t("footer.note")}
           </p>
         </section>
 
-        <section className="p-6 sm:p-10">
-          <div className="mx-auto max-w-md">
-            <h1 className="text-[28px] font-semibold leading-[34px] tracking-[-0.015em] text-ink">
+        <section className="p-6 sm:p-10 lg:col-span-7">
+          <div className="max-w-md">
+            <h1 className="text-2xl font-bold text-ink sm:text-[32px]">
               {t("login.title")}
             </h1>
-            <p className="mt-1 text-sm text-ink-muted">{t("login.subtitle")}</p>
+            <p className="mt-1 max-w-[70ch] text-sm text-ink-muted">
+              {t("login.subtitle")}
+            </p>
 
             <form onSubmit={handleSubmit} className="mt-6 space-y-5" noValidate>
               <Input
@@ -108,10 +102,10 @@ export default function LoginPage() {
               />
 
               <fieldset className="space-y-1.5">
-                <legend className="block text-xs font-semibold uppercase tracking-[0.08em] text-ink-muted">
+                <legend className="block text-xs font-semibold uppercase tracking-[0.06em] text-ink-muted">
                   {t("login.role")}
                 </legend>
-                <div className="grid grid-cols-2 gap-1 rounded-[4px] border border-rule bg-paper-alt p-1">
+                <div className="grid grid-cols-2 gap-1 rounded-[6px] border border-rule bg-paper p-1">
                   {(["planner", "officer"] as const).map((option) => {
                     const selected = role === option;
                     return (
@@ -120,9 +114,9 @@ export default function LoginPage() {
                         type="button"
                         onClick={() => setRole(option)}
                         aria-pressed={selected}
-                        className={`rounded-[4px] px-3 py-2 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-clay sm:text-sm ${
+                        className={`min-h-[44px] rounded-[4px] px-3 py-2 text-xs font-semibold transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-clay sm:text-sm ${
                           selected
-                            ? "bg-paper text-ink underline decoration-clay decoration-2 underline-offset-4"
+                            ? "bg-surface text-ink underline decoration-clay decoration-2 underline-offset-4"
                             : "text-ink-muted hover:text-ink"
                         }`}
                       >

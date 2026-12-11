@@ -8,6 +8,7 @@ interface CropRecommendationProps {
   needLabel: string;
   mmLabel: string;
   daysLabel: string;
+  maxWaterMm?: number;
   variant?: "recommended" | "avoid";
 }
 
@@ -24,8 +25,14 @@ export function CropRecommendation({
   needLabel,
   mmLabel,
   daysLabel,
+  maxWaterMm = 1200,
   variant = "recommended",
 }: CropRecommendationProps) {
+  const widthPct =
+    maxWaterMm > 0
+      ? Math.min(100, Math.max(4, Math.round((crop.waterMmPerSeason / maxWaterMm) * 100)))
+      : 0;
+
   return (
     <article className="border-t border-rule py-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -43,6 +50,12 @@ export function CropRecommendation({
             {daysLabel}
           </span>
         </div>
+      </div>
+      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-[2px] bg-paper-alt">
+        <div
+          className={`h-full ${variant === "avoid" ? "bg-risk-high" : "bg-well"}`}
+          style={{ width: `${widthPct}%` }}
+        />
       </div>
       <p className="mt-1.5 text-sm text-ink-muted">{reason}</p>
     </article>

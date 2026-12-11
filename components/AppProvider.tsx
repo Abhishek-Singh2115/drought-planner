@@ -73,7 +73,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const loadDemoSession = useCallback(() => {
     const demo = resetVillageProfile();
     const demoSession: UserSession = {
-      username: "Gram Panchayat Demo",
+      username: translate("login.demo_username", language),
       role: "planner",
       villageId: demo.id,
       loggedInAt: new Date().toISOString(),
@@ -81,7 +81,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setVillage(demo);
     setSession(demoSession);
     saveSession(demoSession);
-  }, []);
+  }, [language]);
 
   const logout = useCallback(() => {
     setSession(null);

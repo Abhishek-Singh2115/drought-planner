@@ -1,3 +1,4 @@
+import { AlertCircle } from "lucide-react";
 import type { InputHTMLAttributes } from "react";
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
@@ -17,21 +18,25 @@ export function Input({
     <div className="space-y-1.5">
       <label
         htmlFor={id}
-        className="block text-xs font-semibold uppercase tracking-[0.08em] text-ink-muted"
+        className="block text-xs font-semibold uppercase tracking-[0.06em] text-ink-muted"
       >
         {label}
       </label>
       <input
         id={id}
         aria-invalid={Boolean(error)}
-        className={`w-full rounded-[4px] border bg-paper px-3 py-2 text-base text-ink placeholder:text-ink-muted/70 focus:border-clay focus:outline-none focus:ring-2 focus:ring-clay/25 ${
+        className={`min-h-[44px] w-full rounded-[6px] border bg-surface px-3 py-2 text-base text-ink placeholder:text-ink-muted/70 transition-colors duration-150 focus:border-clay focus:outline-none focus:ring-2 focus:ring-clay/25 ${
           error ? "border-risk-high" : "border-rule"
         } ${className}`}
         {...props}
       />
       {error ? (
-        <p role="alert" className="text-xs font-medium text-risk-high">
-          {error}
+        <p
+          role="alert"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-risk-high"
+        >
+          <AlertCircle className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+          <span>{error}</span>
         </p>
       ) : null}
     </div>

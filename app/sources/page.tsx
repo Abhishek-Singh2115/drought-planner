@@ -1,5 +1,6 @@
 "use client";
 
+import { AlertCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { useApp } from "../../components/AppProvider";
@@ -169,10 +170,13 @@ export default function SourcesPage() {
   };
 
   return (
-    <main className="mx-auto max-w-5xl space-y-10 px-4 py-8">
+    <main className="mx-auto max-w-[1200px] space-y-10 px-4 py-8">
       <PageHeader
         title={t("sources.title")}
-        subtitle={`${village.name} · ${village.district}, ${village.state}`}
+        subtitle={t("sources.subtitle")}
+        breadcrumbHomeLabel={t("nav.home")}
+        breadcrumbHomeHref="/"
+        bandTone="well"
         action={
           <Button variant="secondary" size="sm" onClick={handleResetDemo}>
             {t("sources.reset_demo")}
@@ -181,6 +185,9 @@ export default function SourcesPage() {
       />
 
       <section className="space-y-5">
+        <h2 className="sticky top-[69px] z-20 border-b border-rule bg-paper py-2 text-2xl font-bold text-ink">
+          {t("nav.sources")}
+        </h2>
         <SourceForm
           key={editingSource?.id ?? "new"}
           initialSource={editingSource}
@@ -189,74 +196,114 @@ export default function SourcesPage() {
         />
 
         {village.sources.length === 0 ? (
-          <EmptyState title={t("sources.empty")} />
+          <EmptyState
+            title={t("sources.empty")}
+            description={t("sources.empty_help")}
+            action={
+              <Button variant="secondary" size="sm" onClick={handleResetDemo}>
+                {t("sources.reset_demo")}
+              </Button>
+            }
+          />
         ) : (
           <div className="divide-y divide-rule border-y border-rule">
-            {village.sources.map((src) => (
-              <div
-                key={src.id}
-                className="flex flex-col justify-between gap-3 py-4 sm:flex-row sm:items-center"
-              >
-                <div className="min-w-0 space-y-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-base font-semibold text-ink">
-                      {src.name}
-                    </h3>
-                    <Badge tone={src.isFunctional ? "low" : "high"}>
-                      {src.isFunctional
-                        ? t("sources.functional")
-                        : t("sources.non_functional")}
-                    </Badge>
-                    <Badge tone="neutral">
-                      {t(`source.type.${src.type}`)}
-                    </Badge>
+            {village.sources.map((src) => {
+              const fillPct =
+                src.capacityLiters > 0
+                  ? Math.min(
+                      100,
+                      Math.max(
+                        0,
+                        Math.round(
+                          (src.currentStorageLiters / src.capacityLiters) * 100
+                        )
+                      )
+                    )
+                  : 0;
+              return (
+                <div
+                  key={src.id}
+                  className="flex flex-col justify-between gap-3 py-4 sm:flex-row sm:items-center"
+                >
+                  <div className="min-w-0 flex-1 space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="text-base font-semibold text-ink">
+                        {src.name}
+                      </h3>
+                      <Badge tone={src.isFunctional ? "low" : "high"}>
+                        {src.isFunctional
+                          ? t("sources.functional")
+                          : t("sources.non_functional")}
+                      </Badge>
+                      <Badge tone="neutral">
+                        {t(`source.type.${src.type}`)}
+                      </Badge>
+                    </div>
+                    <p className="text-xs tabular-nums text-ink-muted">
+                      {t("sources.current")}:{" "}
+                      {src.currentStorageLiters.toLocaleString()} /{" "}
+                      {src.capacityLiters.toLocaleString()} {t("unit.liters")} ·{" "}
+                      {t("sources.recharge")}:{" "}
+                      {src.dailyRechargeLiters.toLocaleString()}
+                    </p>
+                    <div className="max-w-sm space-y-1 pt-0.5">
+                      <div className="flex justify-between text-[11px] font-medium text-ink-muted">
+                        <span>{t("sources.storage_fill")}</span>
+                        <span className="tabular-nums">{fillPct}%</span>
+                      </div>
+                      <div className="h-2 w-full overflow-hidden rounded-[2px] bg-paper-alt">
+                        <div
+                          className={`h-full ${
+                            src.isFunctional ? "bg-well" : "bg-risk-high"
+                          }`}
+                          style={{ width: `${fillPct}%` }}
+                        />
+                      </div>
+                    </div>
                   </div>
-                  <p className="text-xs tabular-nums text-ink-muted">
-                    {t("sources.current")}:{" "}
-                    {src.currentStorageLiters.toLocaleString()} /{" "}
-                    {src.capacityLiters.toLocaleString()} {t("unit.liters")} ·{" "}
-                    {t("sources.recharge")}:{" "}
-                    {src.dailyRechargeLiters.toLocaleString()}
-                  </p>
-                </div>
 
-                <div className="flex flex-wrap items-center gap-2">
-                  <Button
-                    variant="secondary"
-                    size="sm"
-                    onClick={() => handleToggleFunctional(src.id)}
-                  >
-                    {src.isFunctional
-                      ? t("sources.non_functional")
-                      : t("sources.functional")}
-                  </Button>
-                  <Button
-                    variant="secondary"
-                    size="sm"
-                    onClick={() => setEditingSource(src)}
-                  >
-                    {t("sources.edit")}
-                  </Button>
-                  <Button
-                    variant="danger"
-                    size="sm"
-                    onClick={() => handleDeleteSource(src.id)}
-                  >
-                    {t("sources.delete")}
-                  </Button>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      onClick={() => handleToggleFunctional(src.id)}
+                    >
+                      {src.isFunctional
+                        ? t("sources.non_functional")
+                        : t("sources.functional")}
+                    </Button>
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      onClick={() => setEditingSource(src)}
+                    >
+                      {t("sources.edit")}
+                    </Button>
+                    <Button
+                      variant="danger"
+                      size="sm"
+                      onClick={() => handleDeleteSource(src.id)}
+                    >
+                      {t("sources.delete")}
+                    </Button>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </section>
 
-      <section className="space-y-5 border-t border-rule pt-8">
-        <h2 className="text-[28px] font-semibold leading-[34px] text-ink">
+      <section className="space-y-5 pt-4">
+        <h2 className="sticky top-[69px] z-20 border-b border-rule bg-paper py-2 text-2xl font-bold text-ink">
           {t("sources.village_details")}
         </h2>
 
-        <form onSubmit={handleSaveVillage} className="space-y-6" noValidate>
+        <form
+          onSubmit={handleSaveVillage}
+          className="space-y-6 rounded-[8px] border border-rule bg-surface p-6"
+          noValidate
+        >
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <Input
               id="v-name"
@@ -355,10 +402,17 @@ export default function SourcesPage() {
           {villageErrors.length > 0 ? (
             <ul
               role="alert"
-              className="space-y-1 rounded-[4px] border border-risk-high/40 bg-risk-high-bg px-3 py-2 text-xs font-medium text-risk-high"
+              className="space-y-1.5 rounded-[6px] border border-risk-high/40 bg-risk-high-bg px-3 py-2.5 text-xs font-medium text-risk-high"
             >
               {villageErrors.map((errKey) => (
-                <li key={errKey}>{t(errKey)}</li>
+                <li key={errKey} className="flex items-center gap-2">
+                  <AlertCircle
+                    className="h-4 w-4 shrink-0"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  <span>{t(errKey)}</span>
+                </li>
               ))}
             </ul>
           ) : null}
@@ -376,14 +430,14 @@ export default function SourcesPage() {
         </form>
       </section>
 
-      <section className="space-y-5 border-t border-rule pt-8">
-        <h2 className="text-[28px] font-semibold leading-[34px] text-ink">
+      <section className="space-y-5 pt-4">
+        <h2 className="sticky top-[69px] z-20 border-b border-rule bg-paper py-2 text-2xl font-bold text-ink">
           {t("sources.crops")}
         </h2>
 
         <form
           onSubmit={handleAddCrop}
-          className="grid grid-cols-1 items-end gap-4 rounded-[6px] border border-rule bg-paper p-5 sm:grid-cols-2 lg:grid-cols-4"
+          className="grid grid-cols-1 items-end gap-4 rounded-[8px] border border-rule bg-surface p-6 sm:grid-cols-2 lg:grid-cols-4"
           noValidate
         >
           <Select
@@ -431,17 +485,32 @@ export default function SourcesPage() {
           {cropErrors.length > 0 ? (
             <ul
               role="alert"
-              className="space-y-1 rounded-[4px] border border-risk-high/40 bg-risk-high-bg px-3 py-2 text-xs font-medium text-risk-high sm:col-span-2 lg:col-span-4"
+              className="space-y-1.5 rounded-[6px] border border-risk-high/40 bg-risk-high-bg px-3 py-2.5 text-xs font-medium text-risk-high sm:col-span-2 lg:col-span-4"
             >
               {cropErrors.map((errKey) => (
-                <li key={errKey}>{t(errKey)}</li>
+                <li key={errKey} className="flex items-center gap-2">
+                  <AlertCircle
+                    className="h-4 w-4 shrink-0"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  <span>{t(errKey)}</span>
+                </li>
               ))}
             </ul>
           ) : null}
         </form>
 
         {village.crops.length === 0 ? (
-          <EmptyState title={t("sources.crops_empty")} />
+          <EmptyState
+            title={t("sources.crops_empty")}
+            description={t("sources.crops_empty_help")}
+            action={
+              <Button variant="secondary" size="sm" onClick={handleResetDemo}>
+                {t("sources.reset_demo")}
+              </Button>
+            }
+          />
         ) : (
           <div className="divide-y divide-rule border-y border-rule">
             {village.crops.map((plot) => (

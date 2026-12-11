@@ -33,13 +33,23 @@ export default function BudgetPage() {
   const isSurplus = budget.balanceLiters >= 0;
 
   return (
-    <main className="mx-auto max-w-5xl space-y-10 px-4 py-8">
+    <main className="mx-auto max-w-[1200px] space-y-10 px-4 py-8">
       <PageHeader
         title={t("budget.title")}
-        subtitle={`${village.name} · ${t("dashboard.horizon")}: ${village.planningHorizonDays} ${t("unit.days")}`}
+        subtitle={t("budget.subtitle")}
+        breadcrumbHomeLabel={t("nav.home")}
+        breadcrumbHomeHref="/"
+        bandTone="well"
       />
 
       <section className="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+        <StatCard
+          label={t("dashboard.balance")}
+          value={formatMl(budget.balanceLiters)}
+          unit={mlUnit}
+          subtext={isSurplus ? t("budget.surplus") : t("budget.deficit")}
+          tone={isSurplus ? "positive" : "danger"}
+        />
         <StatCard
           label={t("budget.supply")}
           value={formatMl(budget.totalSupplyLiters)}
@@ -50,13 +60,6 @@ export default function BudgetPage() {
           label={t("budget.demand")}
           value={formatMl(budget.totalDemandLiters)}
           unit={mlUnit}
-        />
-        <StatCard
-          label={t("dashboard.balance")}
-          value={formatMl(budget.balanceLiters)}
-          unit={mlUnit}
-          subtext={isSurplus ? t("budget.surplus") : t("budget.deficit")}
-          tone={isSurplus ? "positive" : "danger"}
         />
         <StatCard
           label={t("budget.ratio")}
@@ -81,7 +84,7 @@ export default function BudgetPage() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-[28px] font-semibold leading-[34px] text-ink">
+        <h2 className="sticky top-[69px] z-20 border-b border-rule bg-paper py-2 text-2xl font-bold text-ink">
           {t("budget.sector_breakdown")}
         </h2>
         <BudgetChart

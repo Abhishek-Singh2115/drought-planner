@@ -7,8 +7,12 @@ import { RiskBadge } from "../../components/RiskBadge";
 import { StatCard } from "../../components/StatCard";
 import { PageHeader } from "../../components/ui/PageHeader";
 import { DashboardSkeleton } from "../../components/ui/Skeleton";
+import rulesData from "../../data/rules.json";
 import { calculateWaterBudget } from "../../lib/budget";
 import { assessDroughtRisk } from "../../lib/risk";
+import type { RulesConfig } from "../../lib/types";
+
+const rules = rulesData as RulesConfig;
 
 export default function RiskPage() {
   const router = useRouter();
@@ -30,11 +34,30 @@ export default function RiskPage() {
     return <DashboardSkeleton />;
   }
 
+  const rMed = rules.risk.medium.maxSupplyRatio;
+  const supplyContribution = Math.round(
+    rules.risk.weights.supplyDeficit *
+      Math.min(1, Math.max(0, (rMed - risk.supplyDemandRatio) / rMed)) *
+      100
+  );
+  const rainfallContribution = Math.round(
+    rules.risk.weights.rainfallDeficit *
+      Math.min(100, Math.max(0, risk.rainfallDeficitPercent))
+  );
+  const sourceContribution = Math.round(
+    rules.risk.weights.sourceFailure *
+      Math.min(1, Math.max(0, 1 - risk.functionalSourceRatio)) *
+      100
+  );
+
   return (
-    <main className="mx-auto max-w-5xl space-y-10 px-4 py-8">
+    <main className="mx-auto max-w-[1200px] space-y-10 px-4 py-8">
       <PageHeader
         title={t("risk.title")}
-        subtitle={`${village.name} · ${village.district}, ${village.state}`}
+        subtitle={t("risk.subtitle")}
+        breadcrumbHomeLabel={t("nav.home")}
+        breadcrumbHomeHref="/"
+        bandTone="clay"
       />
 
       <section className="grid grid-cols-1 items-center gap-8 border-b border-rule pb-8 md:grid-cols-3">
@@ -47,8 +70,8 @@ export default function RiskPage() {
           />
         </div>
 
-        <div className="space-y-3 md:col-span-2">
-          <h2 className="text-[28px] font-semibold leading-[34px] text-ink">
+        <div className="space-y-4 md:col-span-2">
+          <h2 className="sticky top-[69px] z-20 border-b border-rule bg-paper py-2 text-2xl font-bold text-ink">
             {t("risk.drivers")}
           </h2>
           <ul className="divide-y divide-rule border-y border-rule">
@@ -58,11 +81,64 @@ export default function RiskPage() {
               </li>
             ))}
           </ul>
+
+          <div className="space-y-2 pt-2">
+            <div className="flex items-baseline justify-between text-xs font-semibold uppercase tracking-[0.08em] text-ink-muted">
+              <span>{t("risk.score_breakdown")}</span>
+              <span className="tabular-nums">{risk.score} / 100</span>
+            </div>
+            <div className="flex h-3 w-full overflow-hidden rounded-[2px] border border-rule bg-paper-alt">
+              {supplyContribution > 0 ? (
+                <div
+                  className="h-full bg-clay"
+                  style={{ width: `${supplyContribution}%` }}
+                  title={`${t("risk.weight_supply")}: ${supplyContribution}`}
+                />
+              ) : null}
+              {rainfallContribution > 0 ? (
+                <div
+                  className="h-full bg-saffron"
+                  style={{ width: `${rainfallContribution}%` }}
+                  title={`${t("risk.weight_rainfall")}: ${rainfallContribution}`}
+                />
+              ) : null}
+              {sourceContribution > 0 ? (
+                <div
+                  className="h-full bg-ink"
+                  style={{ width: `${sourceContribution}%` }}
+                  title={`${t("risk.weight_source")}: ${sourceContribution}`}
+                />
+              ) : null}
+            </div>
+            <div className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-ink-muted">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-[2px] bg-clay" />
+                <span>{t("risk.weight_supply")}:</span>
+                <strong className="tabular-nums text-ink">
+                  {supplyContribution}
+                </strong>
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-[2px] bg-saffron" />
+                <span>{t("risk.weight_rainfall")}:</span>
+                <strong className="tabular-nums text-ink">
+                  {rainfallContribution}
+                </strong>
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-[2px] bg-ink" />
+                <span>{t("risk.weight_source")}:</span>
+                <strong className="tabular-nums text-ink">
+                  {sourceContribution}
+                </strong>
+              </span>
+            </div>
+          </div>
         </div>
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-[28px] font-semibold leading-[34px] text-ink">
+        <h2 className="sticky top-[69px] z-20 border-b border-rule bg-paper py-2 text-2xl font-bold text-ink">
           {t("risk.indicators")}
         </h2>
         <div className="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-3">

@@ -1,5 +1,6 @@
 "use client";
 
+import { AlertCircle } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { WATER_SOURCE_TYPES } from "../lib/constants";
 import type { WaterSource, WaterSourceType } from "../lib/types";
@@ -72,7 +73,7 @@ export function SourceForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-4 rounded-[6px] border border-rule bg-paper p-5"
+      className="space-y-4 rounded-[8px] border border-rule bg-surface p-6"
       noValidate
     >
       <h3 className="text-lg font-semibold text-ink">
@@ -155,10 +156,17 @@ export function SourceForm({
       {errors.length > 0 ? (
         <ul
           role="alert"
-          className="space-y-1 rounded-[4px] border border-risk-high/40 bg-risk-high-bg px-3 py-2 text-xs font-medium text-risk-high"
+          className="space-y-1.5 rounded-[6px] border border-risk-high/40 bg-risk-high-bg px-3 py-2.5 text-xs font-medium text-risk-high"
         >
           {errors.map((errKey) => (
-            <li key={errKey}>{t(errKey)}</li>
+            <li key={errKey} className="flex items-center gap-2">
+              <AlertCircle
+                className="h-4 w-4 shrink-0"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+              <span>{t(errKey)}</span>
+            </li>
           ))}
         </ul>
       ) : null}

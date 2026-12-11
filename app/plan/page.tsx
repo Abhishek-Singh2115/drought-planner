@@ -35,10 +35,13 @@ export default function PlanPage() {
   }
 
   return (
-    <main className="mx-auto max-w-5xl space-y-10 px-4 py-8">
+    <main className="mx-auto max-w-[1200px] space-y-10 px-4 py-8">
       <PageHeader
         title={t("plan.title")}
-        subtitle={`${village.name} · ${village.district}, ${village.state}`}
+        subtitle={t("plan.subtitle")}
+        breadcrumbHomeLabel={t("nav.home")}
+        breadcrumbHomeHref="/"
+        bandTone="well"
         action={
           <RiskBadge
             level={risk.level}
@@ -49,7 +52,7 @@ export default function PlanPage() {
       />
 
       <section className="space-y-3">
-        <h2 className="text-[28px] font-semibold leading-[34px] text-ink">
+        <h2 className="sticky top-[69px] z-20 border-b border-rule bg-paper py-2 text-2xl font-bold text-ink">
           {t("plan.actions")}
         </h2>
         <div className="border-b border-rule">
@@ -68,7 +71,7 @@ export default function PlanPage() {
 
       <section className="grid grid-cols-1 gap-10 lg:grid-cols-2">
         <div className="space-y-3">
-          <h2 className="text-[28px] font-semibold leading-[34px] text-ink">
+          <h2 className="sticky top-[69px] z-20 border-b border-rule bg-paper py-2 text-2xl font-bold text-ink">
             {t("plan.crops_recommended")}
           </h2>
           <div className="border-b border-rule">
@@ -88,7 +91,7 @@ export default function PlanPage() {
         </div>
 
         <div className="space-y-3">
-          <h2 className="text-[28px] font-semibold leading-[34px] text-ink">
+          <h2 className="sticky top-[69px] z-20 border-b border-rule bg-paper py-2 text-2xl font-bold text-ink">
             {t("plan.crops_avoid")}
           </h2>
           {plan.cropsToAvoid.length === 0 ? (

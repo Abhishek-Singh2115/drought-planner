@@ -9,10 +9,9 @@ interface RiskBadgeProps {
 }
 
 const STAMP_STYLES: Record<RiskLevel, string> = {
-  low: "border-risk-low bg-risk-low-bg text-risk-low outline-risk-low/50",
-  medium:
-    "border-risk-medium bg-risk-medium-bg text-risk-medium outline-risk-medium/50",
-  high: "border-risk-high bg-risk-high-bg text-risk-high outline-risk-high/50",
+  low: "border-risk-low bg-risk-low-bg text-risk-low",
+  medium: "border-risk-medium bg-risk-medium-bg text-risk-medium",
+  high: "border-risk-high bg-risk-high-bg text-risk-high",
 };
 
 const STROKE_COLORS: Record<RiskLevel, string> = {
@@ -29,7 +28,7 @@ export function RiskBadge({
 }: RiskBadgeProps) {
   const stamp = (
     <span
-      className={`inline-flex -rotate-2 items-center gap-2 rounded-[4px] border-2 px-3 py-1 text-xs font-bold uppercase tracking-[0.1em] outline outline-1 outline-offset-2 print:rotate-0 ${STAMP_STYLES[level]}`}
+      className={`inline-flex items-center gap-2 rounded-[6px] border-2 px-3 py-1 text-xs font-bold uppercase tracking-[0.08em] ${STAMP_STYLES[level]}`}
     >
       <span>{label}</span>
       {typeof score === "number" ? (
@@ -50,7 +49,7 @@ export function RiskBadge({
     } as CSSProperties;
 
     return (
-      <div className="flex flex-col items-center gap-3">
+      <div className="flex flex-col items-start gap-3 sm:items-center">
         <svg
           viewBox="0 0 160 98"
           className="h-28 w-44 overflow-visible"
@@ -79,7 +78,7 @@ export function RiskBadge({
             x="80"
             y="72"
             textAnchor="middle"
-            className="fill-ink font-serif text-3xl font-semibold tabular-nums"
+            className="fill-ink font-serif text-3xl font-bold tabular-nums"
           >
             {safeScore}
           </text>

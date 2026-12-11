@@ -12,7 +12,7 @@ export function LanguageToggle() {
 
   return (
     <div
-      className="inline-flex items-center gap-1.5 text-xs"
+      className="inline-flex items-center gap-1 rounded-[6px] border border-rule bg-paper p-0.5 text-xs"
       role="group"
       aria-label={t("aria.language")}
     >
@@ -20,24 +20,21 @@ export function LanguageToggle() {
         type="button"
         onClick={() => toggle("en")}
         aria-pressed={language === "en"}
-        className={`rounded-[4px] px-1 py-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-clay ${
+        className={`min-h-[36px] min-w-[36px] rounded-[4px] px-2.5 py-1 transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-clay ${
           language === "en"
-            ? "font-bold text-ink underline decoration-clay decoration-2 underline-offset-4"
+            ? "bg-surface font-bold text-ink underline decoration-clay decoration-2 underline-offset-4"
             : "font-medium text-ink-muted hover:text-ink"
         }`}
       >
         {t("lang.en")}
       </button>
-      <span className="text-rule" aria-hidden="true">
-        |
-      </span>
       <button
         type="button"
         onClick={() => toggle("hi")}
         aria-pressed={language === "hi"}
-        className={`rounded-[4px] px-1 py-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-clay ${
+        className={`min-h-[36px] min-w-[36px] rounded-[4px] px-2.5 py-1 transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-clay ${
           language === "hi"
-            ? "font-bold text-ink underline decoration-clay decoration-2 underline-offset-4"
+            ? "bg-surface font-bold text-ink underline decoration-clay decoration-2 underline-offset-4"
             : "font-medium text-ink-muted hover:text-ink"
         }`}
       >
